@@ -13,8 +13,13 @@
       --light:#e5e7eb;
       --muted:#94a3b8;
     }
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Arial, Helvetica, sans-serif;background:#0f172a;color:var(--light);line-height:1.6}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif !important;
+    }
+    body{background:#0f172a;color:var(--light);line-height:1.6}
     header{background:linear-gradient(135deg,var(--primary),var(--secondary));padding:80px 20px;text-align:center}
     header h1{font-size:2.8rem;margin-bottom:10px}
     header p{max-width:800px;margin:auto;font-size:1.2rem}
@@ -23,11 +28,11 @@
     nav a:hover{color:var(--secondary)}
     section{padding:70px 20px;max-width:1200px;margin:auto}
     h2{text-align:center;color:#38bdf8;margin-bottom:30px}
-    .services,.portfolio,.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+    .services,.portfolio{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
     .card{background:var(--dark);padding:25px;border-radius:15px;box-shadow:0 15px 30px rgba(0,0,0,.4);transition:.3s}
     .card:hover{transform:translateY(-5px)}
     .card h3{color:#60a5fa}
-    .about,.contact{text-align:center;max-width:900px;margin:auto}
+    .contact{text-align:center;max-width:900px;margin:auto}
     .contact a{color:#38bdf8;text-decoration:none;font-weight:bold}
     form{display:grid;gap:15px;margin-top:30px}
     input,textarea,button{padding:12px;border-radius:8px;border:none;font-size:1rem}
@@ -35,7 +40,9 @@
     button:hover{background:var(--secondary)}
     footer{background:#020617;text-align:center;padding:25px;color:var(--muted);font-size:.9rem}
     .whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:15px 18px;border-radius:50%;font-size:20px;text-decoration:none;box-shadow:0 10px 20px rgba(0,0,0,.4)}
-    .success-message{display:none;margin-top:15px;color:#22c55e;font-weight:bold}
+    .success-message{display:none;margin-top:15px;font-weight:bold}
+    .success{color:#22c55e}
+    .error{color:#f87171}
   </style>
 </head>
 <body>
@@ -92,13 +99,13 @@
   <div class="contact">
     <p>Inscrivez-vous librement. Votre compte est actif immédiatement.</p>
     <form id="signupForm">
-      <input type="text" id="nom" placeholder="Nom complet" required />
-      <input type="email" id="email" placeholder="Email" required />
-      <input type="password" id="password" placeholder="Mot de passe" required />
+      <input type="text" id="signupName" placeholder="Nom complet" required />
+      <input type="email" id="signupEmail" placeholder="Email" required />
+      <input type="password" id="signupPassword" placeholder="Mot de passe" required />
       <button type="submit">Créer mon compte</button>
     </form>
-    <p class="success-message" id="signupSuccess">✅ Compte créé avec succès !</p>
-    <p class="success-message" id="signupError" style="color:#f87171">❌ Erreur lors de la création du compte.</p>
+    <p class="success-message success" id="signupSuccess">✅ Compte créé avec succès !</p>
+    <p class="success-message error" id="signupError">❌ Erreur lors de la création du compte.</p>
   </div>
 </section>
 
@@ -110,8 +117,8 @@
       <input type="password" id="loginPassword" placeholder="Mot de passe" required />
       <button type="submit">Se connecter</button>
     </form>
-    <p class="success-message" id="loginSuccess">✅ Connexion réussie !</p>
-    <p class="success-message" id="loginError" style="color:#f87171">❌ Email ou mot de passe incorrect.</p>
+    <p class="success-message success" id="loginSuccess">✅ Connexion réussie !</p>
+    <p class="success-message error" id="loginError">❌ Email ou mot de passe incorrect.</p>
   </div>
 </section>
 
@@ -141,11 +148,11 @@
   firebase.initializeApp(firebaseConfig);
   const auth = firebase.auth();
 
-  // Inscription libre
+  // Inscription
   document.getElementById('signupForm').addEventListener('submit', function(e){
     e.preventDefault();
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
+    const email = document.getElementById('signupEmail').value;
+    const password = document.getElementById('signupPassword').value;
     auth.createUserWithEmailAndPassword(email, password)
       .then(() => {
         document.getElementById('signupSuccess').style.display = 'block';
@@ -174,14 +181,5 @@
       });
   });
 
-  // Formulaire Devis vers WhatsApp
-  document.getElementById('devisForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    const f = e.target;
-    const text = `📄 *Demande de devis F2K MULTISERVICE*%0A%0A👤 Nom : ${f.nom.value}%0A📧 Email : ${f.email.value}%0A🛠 Service : ${f.service.value}%0A📝 Message : ${f.message.value}`;
-    window.open(`https://wa.me/2290158070708?text=${text}`, '_blank');
-  });
-</script>
-
-</body>
-</html>
+  // Devis WhatsApp
+  document.getElementById('devisForm').addEvent
