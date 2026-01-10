@@ -13,11 +13,11 @@
       --light:#e5e7eb;
       --muted:#94a3b8;
     }
-    * {
+    *{
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: sans-serif !important;
+      margin:0;
+      padding:0;
+      font-family:sans-serif !important;
     }
     body{background:#0f172a;color:var(--light);line-height:1.6}
     header{background:linear-gradient(135deg,var(--primary),var(--secondary));padding:80px 20px;text-align:center}
@@ -28,7 +28,7 @@
     nav a:hover{color:var(--secondary)}
     section{padding:70px 20px;max-width:1200px;margin:auto}
     h2{text-align:center;color:#38bdf8;margin-bottom:30px}
-    .services,.portfolio{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
     .card{background:var(--dark);padding:25px;border-radius:15px;box-shadow:0 15px 30px rgba(0,0,0,.4);transition:.3s}
     .card:hover{transform:translateY(-5px)}
     .card h3{color:#60a5fa}
@@ -50,7 +50,6 @@
 <nav>
   <a href="#accueil">Accueil</a>
   <a href="#services">Services</a>
-  <a href="#portfolio">Portfolio</a>
   <a href="#devis">Demande de devis</a>
   <a href="#inscription">Créer un compte</a>
   <a href="#login">Connexion</a>
@@ -72,23 +71,14 @@
   </div>
 </section>
 
-<section id="portfolio">
-  <h2>Portfolio</h2>
-  <div class="portfolio">
-    <div class="card"><h3>Projet 1</h3><p>Description du projet 1</p></div>
-    <div class="card"><h3>Projet 2</h3><p>Description du projet 2</p></div>
-    <div class="card"><h3>Projet 3</h3><p>Description du projet 3</p></div>
-  </div>
-</section>
-
 <section id="devis">
   <h2>Demande de devis</h2>
   <div class="contact">
     <form id="devisForm">
-      <input type="text" name="nom" placeholder="Nom complet" required />
-      <input type="email" name="email" placeholder="Email" required />
-      <input type="text" name="service" placeholder="Service souhaité" required />
-      <textarea name="message" rows="5" placeholder="Décrivez votre projet" required></textarea>
+      <input type="text" id="devisNom" placeholder="Nom complet" required />
+      <input type="email" id="devisEmail" placeholder="Email" required />
+      <input type="text" id="devisService" placeholder="Service souhaité" required />
+      <textarea id="devisMessage" rows="5" placeholder="Décrivez votre projet" required></textarea>
       <button type="submit">Envoyer sur WhatsApp</button>
     </form>
   </div>
@@ -140,6 +130,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script>
+  // Config Firebase à remplacer par vos infos
   const firebaseConfig = {
     apiKey: "VOTRE_API_KEY",
     authDomain: "VOTRE_PROJET.firebaseapp.com",
@@ -182,4 +173,17 @@
   });
 
   // Devis WhatsApp
-  document.getElementById('devisForm').addEvent
+  document.getElementById('devisForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const nom = document.getElementById('devisNom').value;
+    const email = document.getElementById('devisEmail').value;
+    const service = document.getElementById('devisService').value;
+    const message = document.getElementById('devisMessage').value;
+
+    const text = `📄 *Demande de devis F2K MULTISERVICE*%0A%0A👤 Nom : ${nom}%0A📧 Email : ${email}%0A🛠 Service : ${service}%0A📝 Message : ${message}`;
+    window.open(`https://wa.me/2290158070708?text=${text}`, '_blank');
+  });
+</script>
+
+</body>
+</html>
