@@ -81,7 +81,6 @@
       <input type="text" name="nom" placeholder="Nom complet" required />
       <input type="email" name="email" placeholder="Email" required />
       <input type="text" name="service" placeholder="Service souhaité" required />
-      <input type="number" name="budget" placeholder="Budget estimé" />
       <textarea name="message" rows="5" placeholder="Décrivez votre projet" required></textarea>
       <button type="submit">Envoyer sur WhatsApp</button>
     </form>
@@ -179,7 +178,7 @@
   document.getElementById('devisForm').addEventListener('submit', function(e){
     e.preventDefault();
     const f = e.target;
-    const text = `📄 *Demande de devis F2K MULTISERVICE*%0A%0A👤 Nom : ${f.nom.value}%0A📧 Email : ${f.email.value}%0A🛠 Service : ${f.service.value}%0A💰 Budget : ${f.budget.value || 'Non précisé'} FCFA%0A📝 Message : ${f.message.value}`;
+    const text = `📄 *Demande de devis F2K MULTISERVICE*%0A%0A👤 Nom : ${f.nom.value}%0A📧 Email : ${f.email.value}%0A🛠 Service : ${f.service.value}%0A📝 Message : ${f.message.value}`;
     window.open(`https://wa.me/2290158070708?text=${text}`, '_blank');
   });
 </script>
